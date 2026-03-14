@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Pharma</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+
+    <header>
+      <div class="header-top">
+        <div class="logo">
+          <h1>Care <span>Pharma</span></h1>
+          <p>Your trusted Pharmaceutical Intelligence Hub</p>
+        </div>
+        <div class="header-meta">
+          <span class="header-date" id="headerDate"></span>
+          <span class="header-tag">Est. 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#" class="nav-link active" data-category="all">All</a>
+      <a href="#" class="nav-link" data-category="news">News</a>
+      <a href="#" class="nav-link" data-category="reviews">Drug Reviews</a>
+      <a href="#" class="nav-link" data-category="research">Research</a>
+      <a href="#" class="nav-link" data-category="clinical">Clinical Trials</a>
+      <a href="#" class="nav-link" data-category="policy">Policy</a>
+      <a href="#" class="nav-link" data-category="guidelines">Guidelines</a>
+    </nav>
+
+    <main>
+
+      <section class="hero-article">
+        <div class="hero-content">
+          <span class="hero-category">Featured · News</span>
+          <h2 class="hero-title">
+            Crisis Rocking FDA as Vinay Prasad Makes Second Exit
+          </h2>
+          <p class="hero-excerpt">
+            Vinay Prasad is leaving the FDA for the second time, 
+            as confirmed by an FDA spokesperson — raising fresh questions 
+            about leadership stability within the agency's drug 
+            evaluation division.
+          </p>
+          <div class="hero-footer">
+            <div class="hero-author">
+              <div class="author-avatar">EE</div>
+              <div>
+                <div class="author-name">Emmanuel Etim</div>
+                <div class="author-role">Editor, Care Pharma</div>
+              </div>
+            </div>
+            <a href="#" class="read-btn">Read Full Article →</a>
+          </div>
+        </div>
+        <div class="hero-badge">🫀</div>
+      </section>
+
+      <h2>Latest Articles</h2>
+
+      <div class="toolbar">
+        <div class="article-counter" id="articleCounter">
+          Showing <span id="countNumber">4</span> articles
+        </div>
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search articles...">
+        </div>
+      </div>
+
+      <div class="articles-grid">
+
+        <article data-category="news" data-keywords="pharma fda drug approval alzheimer neurology brain medicine">
+          <h3>FDA Approves New Alzheimer's Drug</h3>
+          <p class="category">News</p>
+          <p>The FDA has granted approval to a groundbreaking new drug 
+          targeting amyloid plaques in Alzheimer's patients, marking a 
+          significant milestone in neurological treatment.</p>
+          <a href="#" class="read-btn">Read More</a>
+        </article>
+
+        <article data-category="reviews" data-keywords="pharma tirzepatide glp1 diabetes obesity weight loss mounjaro zepbound">
+          <h3>Tirzepatide 18-Month Review</h3>
+          <p class="category">Drug Reviews</p>
+          <p>After 18 months of real-world data, tirzepatide continues 
+          to demonstrate superior outcomes in both glycemic control and 
+          weight reduction compared to existing GLP-1 therapies.</p>
+          <a href="#" class="read-btn">Read More</a>
+        </article>
+
+        <article data-category="clinical" data-keywords="pharma crispr gene therapy sickle cell trial haematology">
+          <h3>CRISPR Trial Shows 90% Success in Sickle Cell</h3>
+          <p class="category">Clinical Trials</p>
+          <p>Phase III results from a landmark CRISPR gene editing trial 
+          show 90% of sickle cell patients remaining symptom-free at 
+          the 12-month follow-up mark.</p>
+          <a href="#" class="read-btn">Read More</a>
+        </article>
+
+        <article data-category="guidelines" data-keywords="pharma pulmonary embolism PE anticoagulation guidelines cardiology emergency">
+          <h3>New Guidelines for Acute Pulmonary Embolism Care</h3>
+          <p class="category">Guidelines</p>
+          <p>The new guidelines incorporate patient treatment 
+          recommendations by care setting, updating anticoagulation 
+          and risk stratification protocols.</p>
+          <a href="#" class="read-btn">Read More</a>
+        </article>
+      </div>
+
+
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <p class="empty-icon">🔍</p>
+        <p class="empty-title">No articles found</p>
+        <p class="empty-sub">Try a different search term or category</p>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>© 2026 Care Pharma. For educational purposes only.</p>
+      <p>Editor: Emmanuel Etim</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
