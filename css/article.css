@@ -1,0 +1,148 @@
+/*-BACK BUTTON-*/
+.back-btn{
+    color:var(--teal-light);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: 'DM Mono'monospace;
+    transition: color 0.2s;
+}
+.back-btn:hover{color: var(--white);}
+/*-ARTICLE HEADER-*/
+.article-header{
+    background-color:var(--ink);
+    padding: 3rem;
+    color: var(--white);
+}
+.article-header-inner{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.article-category-badge{
+    display: inline-block;
+    font-size: 0.65rem;
+    font-family: 'DM Mono' monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--teal-light);
+    margin-bottom: 1rem;
+}
+.article-main-title{
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    max-width: 700px;
+}
+.article-header-meta{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'DM Mono', monospace;
+    flex-wrap: wrap;
+}
+/*-ARTICLE LAYOUT-*/
+.article-main{
+    min-height: 80vh;
+}
+.article-container{
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 3rem;
+    max-width: 0 auto;
+    padding: 3rem;
+    align-items: start;
+}
+
+/*-ARTICLE BODY-*/
+.article-content{
+font-size: 1rem;
+line-height: 1.85;
+color: #2c2c2c;
+}
+.article-content p{
+    margin-bottom: 1.4rem;
+}
+.article-content h2{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 2rem 0 0.8rem;
+    color: var(--ink);
+}
+.article-content h3{
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 1.5rem 0 0.6rem;
+    color: var(--ink);
+}
+.article-content-strong{color: var(--ink);}
+.article-content a{
+    color: var(--teal);
+    text-decoration: underline;
+}
+/*-SIDE BAR-*/
+.article-sidebar{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 80px;
+}
+.sidebar-card{
+    background: var(--card-bg);
+    border-radius: 6px;
+    padding: 1.3rem;
+}
+.sidebar-title{
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+}
+.sidebar-author{
+    display:flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+}
+.sidebar-bio{
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+.sidebar-disclaimer{
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/*-NOT FOUND-*/
+.not-found{
+    text-align: center;
+    padding: 5rem 2rem;
+}
+.not-found h2{
+    font-family: 'Playfair Dispaly', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/*-RESPONSIVE-*/
+@media (max-width:768px){
+    .article-header{padding: 2rem 1.5rem;}
+    .article-main-title{font-size: 1.6rem;}
+    .article-container{
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap:2rem;
+    }
+    .article-sidebar{
+        position: static;
+    }  
+}

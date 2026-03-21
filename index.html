@@ -3,38 +3,68 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Care Pharma</title>
+    <title>Care Pharma — Pharmaceutical Intelligence Hub</title>
+    <meta name="description" 
+      content="Care Pharma delivers trusted pharmaceutical news, drug reviews, 
+      clinical trial updates, and policy analysis for healthcare professionals.">
     <link rel="stylesheet" href="style.css">
   </head>
 
   <body>
 
-    <header>
-      <div class="header-top">
+    <!-- ══ HEADER ══ -->
+    <header class="site-header">
+      <div class="header-inner">
+
         <div class="logo">
-          <h1>Care <span>Pharma</span></h1>
-          <p>Your trusted Pharmaceutical Intelligence Hub</p>
+          <a href="index.html" class="logo-link">
+            Care <span>Pharma</span>
+          </a>
+          <p class="logo-tagline">Pharmaceutical Intelligence Hub</p>
         </div>
-        <div class="header-meta">
-          <span class="header-date" id="headerDate"></span>
-          <span class="header-tag">Est. 2026</span>
+
+        <div class="header-right">
+          <div class="header-meta">
+            <span id="headerDate" class="header-date"></span>
+            <span class="header-tag">Est. 2026</span>
+          </div>
+          <!-- Mobile hamburger button -->
+          <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
+
       </div>
     </header>
 
-    <nav>
-      <a href="#" class="nav-link active" data-category="all">All</a>
-      <a href="#" class="nav-link" data-category="news">News</a>
-      <a href="#" class="nav-link" data-category="reviews">Drug Reviews</a>
-      <a href="#" class="nav-link" data-category="research">Research</a>
-      <a href="#" class="nav-link" data-category="clinical">Clinical Trials</a>
-      <a href="#" class="nav-link" data-category="policy">Policy</a>
-      <a href="#" class="nav-link" data-category="guidelines">Guidelines</a>
+    <!-- ══ NAV ══ -->
+    <nav class="site-nav" id="siteNav">
+      <div class="nav-inner">
+        <a href="#" class="nav-link active" data-category="all">All</a>
+        <a href="#" class="nav-link" data-category="news">News</a>
+        <a href="#" class="nav-link" data-category="reviews">Drug Reviews</a>
+        <a href="#" class="nav-link" data-category="research">Research</a>
+        <a href="#" class="nav-link" data-category="clinical">Clinical Trials</a>
+        <a href="#" class="nav-link" data-category="policy">Policy</a>
+        <a href="#" class="nav-link" data-category="guidelines">Guidelines</a>
+        <!-- Search inside mobile nav -->
+        <div class="nav-search-mobile">
+          <input
+            type="text"
+            id="searchInputMobile"
+            class="search-input"
+            placeholder="Search articles...">
+        </div>
+      </div>
     </nav>
 
-    <main>
+    <!-- ══ MAIN ══ -->
+    <main class="site-main">
 
-      <section class="hero-article">
+      <!-- HERO ARTICLE -->
+      <section class="hero-article fade-in">
         <div class="hero-content">
           <span class="hero-category">Featured · News</span>
           <h2 class="hero-title">
@@ -54,78 +84,184 @@
                 <div class="author-role">Editor, Care Pharma</div>
               </div>
             </div>
-            <a href="#" class="read-btn">Read Full Article →</a>
+            <a href="Pages/articles.html?id=hero" class="read-btn">
+              Read Full Article →
+            </a>
           </div>
         </div>
         <div class="hero-badge">🫀</div>
       </section>
 
-      <h2>Latest Articles</h2>
-
-      <div class="toolbar">
-        <div class="article-counter" id="articleCounter">
-          Showing <span id="countNumber">4</span> articles
-        </div>
-        <div class="search-wrapper">
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="Search articles...">
+      <!-- TOOLBAR -->
+      <div class="section-header fade-in">
+        <h2 class="section-title">Latest Articles</h2>
+        <div class="toolbar">
+          <div class="article-counter" id="articleCounter">
+            Showing <span id="countNumber">4</span> articles
+          </div>
+          <div class="search-wrapper">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search articles...">
+          </div>
         </div>
       </div>
 
-      <div class="articles-grid">
+      <!-- ARTICLES GRID -->
+      <div class="articles-grid fade-in">
 
-        <article data-category="news" data-keywords="pharma fda drug approval alzheimer neurology brain medicine">
-          <h3>FDA Approves New Alzheimer's Drug</h3>
-          <p class="category">News</p>
-          <p>The FDA has granted approval to a groundbreaking new drug 
-          targeting amyloid plaques in Alzheimer's patients, marking a 
-          significant milestone in neurological treatment.</p>
-          <a href="#" class="read-btn">Read More</a>
+        <article 
+          data-category="news"
+          data-keywords="pharma fda drug approval alzheimer neurology brain"
+          data-id="1">
+          <div class="article-thumb bg-news">💊</div>
+          <div class="article-body">
+            <h3>FDA Approves New Alzheimer's Drug</h3>
+            <p class="category">News</p>
+            <p class="article-excerpt">The FDA has granted approval to a 
+            groundbreaking new drug targeting amyloid plaques in Alzheimer's 
+            patients, marking a significant milestone in neurological treatment.</p>
+            <div class="article-footer">
+              <div class="article-author">
+                <div class="author-avatar small">EE</div>
+                <span>Emmanuel Etim</span>
+              </div>
+              <a href="Pages/articles.html?id=1" class="read-btn">Read More</a>
+            </div>
+          </div>
         </article>
 
-        <article data-category="reviews" data-keywords="pharma tirzepatide glp1 diabetes obesity weight loss mounjaro zepbound">
-          <h3>Tirzepatide 18-Month Review</h3>
-          <p class="category">Drug Reviews</p>
-          <p>After 18 months of real-world data, tirzepatide continues 
-          to demonstrate superior outcomes in both glycemic control and 
-          weight reduction compared to existing GLP-1 therapies.</p>
-          <a href="#" class="read-btn">Read More</a>
+        <article 
+          data-category="reviews"
+          data-keywords="pharma tirzepatide glp1 diabetes obesity weight mounjaro"
+          data-id="2">
+          <div class="article-thumb bg-reviews">⭐</div>
+          <div class="article-body">
+            <h3>Tirzepatide 18-Month Review</h3>
+            <p class="category">Drug Reviews</p>
+            <p class="article-excerpt">After 18 months of real-world data, 
+            tirzepatide continues to demonstrate superior outcomes in both 
+            glycemic control and weight reduction compared to existing 
+            GLP-1 therapies.</p>
+            <div class="article-footer">
+              <div class="article-author">
+                <div class="author-avatar small">EE</div>
+                <span>Emmanuel Etim</span>
+              </div>
+              <a href="Pages/articles.html?id=2" class="read-btn">Read More</a>
+            </div>
+          </div>
+        </article>
+        
+        <article 
+          data-category="clinical"
+          data-keywords="pharma crispr gene therapy sickle cell haematology trial"
+          data-id="3">
+          <div class="article-thumb bg-clinical">🔬</div>
+          <div class="article-body">
+            <h3>CRISPR Trial Shows 90% Success in Sickle Cell</h3>
+            <p class="category">Clinical Trials</p>
+            <p class="article-excerpt">Phase III results from a landmark CRISPR 
+            gene editing trial show 90% of sickle cell patients remaining 
+            symptom-free at the 12-month follow-up mark.</p>
+            <div class="article-footer">
+              <div class="article-author">
+                <div class="author-avatar small">EE</div>
+                <span>Emmanuel Etim</span>
+              </div>
+              <a href="Pages/articles.html?id=3" class="read-btn">Read More</a>
+            </div>
+          </div>
         </article>
 
-        <article data-category="clinical" data-keywords="pharma crispr gene therapy sickle cell trial haematology">
-          <h3>CRISPR Trial Shows 90% Success in Sickle Cell</h3>
-          <p class="category">Clinical Trials</p>
-          <p>Phase III results from a landmark CRISPR gene editing trial 
-          show 90% of sickle cell patients remaining symptom-free at 
-          the 12-month follow-up mark.</p>
-          <a href="#" class="read-btn">Read More</a>
+        <article 
+          data-category="guidelines"
+          data-keywords="pharma pulmonary embolism PE anticoagulation guidelines cardiology"
+          data-id="4">
+          <div class="article-thumb bg-guidelines">🫀</div>
+          <div class="article-body">
+            <h3>New Guidelines for Acute Pulmonary Embolism Care</h3>
+            <p class="category">Guidelines</p>
+            <p class="article-excerpt">The new guidelines incorporate patient 
+            treatment recommendations by care setting, updating anticoagulation 
+            and risk stratification protocols for emergency management.</p>
+            <div class="article-footer">
+              <div class="article-author">
+                <div class="author-avatar small">EE</div>
+                <span>Emmanuel Etim</span>
+              </div>
+              <a href="Pages/articles.html?id=4" class="read-btn">Read More</a>
+            </div>
+          </div>
         </article>
 
-        <article data-category="guidelines" data-keywords="pharma pulmonary embolism PE anticoagulation guidelines cardiology emergency">
-          <h3>New Guidelines for Acute Pulmonary Embolism Care</h3>
-          <p class="category">Guidelines</p>
-          <p>The new guidelines incorporate patient treatment 
-          recommendations by care setting, updating anticoagulation 
-          and risk stratification protocols.</p>
-          <a href="#" class="read-btn">Read More</a>
-        </article>
       </div>
 
-
+      <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState" style="display:none;">
         <p class="empty-icon">🔍</p>
         <p class="empty-title">No articles found</p>
         <p class="empty-sub">Try a different search term or category</p>
       </div>
 
+      <!-- NEWSLETTER STRIP -->
+      <section class="newsletter fade-in">
+        <div class="newsletter-content">
+          <h3 class="newsletter-title">Stay Ahead of the Pharma Curve</h3>
+          <p class="newsletter-sub">
+            Join thousands of pharmacists, clinicians and researchers 
+            receiving Care Pharma's daily digest — free.
+          </p>
+        </div>
+        <div class="newsletter-form">
+          <input 
+            type="email" 
+            class="newsletter-input" 
+            placeholder="your@email.com">
+          <button class="newsletter-btn">Subscribe Free</button>
+        </div>
+      </section>
+
     </main>
 
-    <footer>
-      <p>© 2026 Care Pharma. For educational purposes only.</p>
-      <p>Editor: Emmanuel Etim</p>
+    <!-- ══ FOOTER ══ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">Care <span>Pharma</span></div>
+          <p class="footer-desc">
+            Independent pharmaceutical intelligence for 
+            healthcare professionals across Africa and beyond.
+          </p>
+        </div>
+        <div class="footer-links-grid">
+          <div>
+            <div class="footer-col-title">Categories</div>
+            <ul class="footer-links">
+              <li><a href="#" data-category="news" class="footer-nav">News</a></li>
+              <li><a href="#" data-category="reviews" class="footer-nav">Drug Reviews</a></li>
+              <li><a href="#" data-category="research" class="footer-nav">Research</a></li>
+              <li><a href="#" data-category="clinical" class="footer-nav">Clinical Trials</a></li>
+              <li><a href="#" data-category="guidelines" class="footer-nav">Guidelines</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">About</div>
+            <ul class="footer-links">
+              <li><a href="#">About Care Pharma</a></li>
+              <li><a href="#">Editorial Policy</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Advertise</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Care Pharma. For educational purposes only.</p>
+        <p>Editor: Emmanuel Etim</p>
+      </div>
     </footer>
 
     <script src="script.js"></script>
