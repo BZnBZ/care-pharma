@@ -1,19 +1,33 @@
 /* ── GOOGLE FONTS ── */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ── CSS VARIABLES ── */
 :root {
-  --ink:        #0a0f1a;
-  --paper:      #f5f0e8;
-  --cream:      #ede8dc;
-  --teal:       #00796b;
-  --teal-light: #4db6ac;
-  --teal-dark:  #004d40;
-  --gold:       #d4a843;
-  --muted:      #7a7a7a;
-  --border:     #c8c0b0;
-  --white:      #ffffff;
-  --card-bg:    #fdfaf5;
+  --primary:       #1a237e;
+  --primary-light: #3949ab;
+  --primary-dark:  #0d1257;
+  --accent:        #ff8f00;
+  --accent-light:  #ffb300;
+  --accent-dark:   #e65100;
+
+  --ink:           #0d1117;
+  --ink-soft:      #24292f;
+  --paper:         #fafafa;
+  --cream:         #f3f4f6;
+  --border:        #e1e4e8;
+  --muted:         #6e7681;
+  --white:         #ffffff;
+  --card-bg:       #ffffff;
+
+  --cat-news:      #1565c0;
+  --cat-reviews:   #6a1b9a;
+  --cat-research:  #00695c;
+  --cat-clinical:  #c62828;
+  --cat-policy:    #2e7d32;
+  --cat-guidelines:#e65100;
+
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
 }
 
 /* ── RESET ── */
@@ -28,6 +42,11 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  letter-spacing: -0.02em;
 }
 
 /* ── FADE IN ANIMATION ── */
@@ -46,13 +65,14 @@ body {
    HEADER
 ══════════════════════════════════════ */
 .site-header {
-  background-color: var(--ink);
+  background-color: var(--primary);
   color: var(--white);
-  padding: 1.2rem 3rem;
+  padding: 1rem 3rem;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 12px rgba(26,35,126,0.3);
+  transition: background-color 0.3s;
 }
 
 .header-inner {
@@ -73,7 +93,9 @@ body {
   line-height: 1;
 }
 
-.logo-link span { color: var(--teal-light); }
+.logo-link span {
+  color: var(--accent);
+}
 
 .logo-tagline {
   font-size: 0.68rem;
@@ -148,10 +170,10 @@ body {
    NAV
 ══════════════════════════════════════ */
 .site-nav {
-  background-color: var(--ink);
-  border-top: 1px solid rgba(255,255,255,0.1);
+  background-color: var(--primary-dark);
+  border-top: 1px solid rgba(255,255,255,0.08);
   position: sticky;
-  top: 70px;
+  top: 64px;
   z-index: 99;
 }
 
@@ -181,7 +203,31 @@ body {
 .nav-link:hover,
 .nav-link.active {
   color: var(--white);
-  border-bottom-color: var(--teal-light);
+  border-bottom-color: var(--accent);
+}
+
+.nav-link[data-category="news"].active {
+  border-bottom-color: #64b5f6;
+}
+
+.nav-link[data-category="reviews"].active {
+  border-bottom-color: #ce93d8;
+}
+
+.nav-link[data-category="research"].active {
+  border-bottom-color: #80cbc4;
+}
+
+.nav-link[data-category="clinical"].active {
+  border-bottom-color: #ef9a9a;
+}
+
+.nav-link[data-category="policy"].active {
+  border-bottom-color: #a5d6a7;
+}
+
+.nav-link[data-category="guidelines"].active {
+  border-bottom-color: #ffcc80;
 }
 
 .nav-search-mobile { display: none; }
@@ -199,16 +245,17 @@ body {
    HERO ARTICLE
 ══════════════════════════════════════ */
 .hero-article {
-  background-color: var(--ink);
-  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: 12px;
   padding: 2.5rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 4px 20px rgba(26,35,126,0.3);
 }
 
 .hero-article::before {
@@ -219,7 +266,7 @@ body {
   right: 0;
   height: 3px;
   background: linear-gradient(
-    90deg, var(--teal), var(--teal-light), var(--gold)
+    90deg, var(--accent), var(--accent-light), #fff176
   );
 }
 
@@ -227,11 +274,11 @@ body {
 
 .hero-category {
   display: inline-block;
-  font-size: 0.65rem;
-  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--teal-light);
+  letter-spacing: 0.18em;
+  color: var(--accent-light);
   margin-bottom: 0.8rem;
 }
 
@@ -387,6 +434,30 @@ article:hover {
   box-shadow: 0 12px 30px rgba(0,0,0,0.1);
 }
 
+article[data-category="news"]:hover {
+  border-left: 3px solid var(--cat-news);
+}
+
+article[data-category="reviews"]:hover {
+  border-left: 3px solid var(--cat-reviews);
+}
+
+article[data-category="research"]:hover {
+  border-left: 3px solid var(--cat-research);
+}
+
+article[data-category="clinical"]:hover {
+  border-left: 3px solid var(--cat-clinical);
+}
+
+article[data-category="policy"]:hover {
+  border-left: 3px solid var(--cat-policy);
+}
+
+article[data-category="guidelines"]:hover {
+  border-left: 3px solid var(--cat-guidelines);
+}
+
 article.hidden { display: none; }
 
 .article-thumb {
@@ -418,13 +489,46 @@ article h3 {
 }
 
 .category {
-  font-size: 0.62rem;
-  font-family: 'DM Mono', monospace;
+  display: inline-block;
+  font-size: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--teal);
-  margin-bottom: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  margin-bottom: 0.4rem;
+}
+
+/* Each category gets its own colour */
+article[data-category="news"] .category {
+  background: #e3f2fd;
+  color: var(--cat-news);
+}
+
+article[data-category="reviews"] .category {
+  background: #f3e5f5;
+  color: var(--cat-reviews);
+}
+
+article[data-category="research"] .category {
+  background: #e0f2f1;
+  color: var(--cat-research);
+}
+
+article[data-category="clinical"] .category {
+  background: #ffebee;
+  color: var(--cat-clinical);
+}
+
+article[data-category="policy"] .category {
+  background: #e8f5e9;
+  color: var(--cat-policy);
+}
+
+article[data-category="guidelines"] .category {
+  background: #fff3e0;
+  color: var(--cat-guidelines);
 }
 
 .read-time {
@@ -463,20 +567,25 @@ article h3 {
 
 /* ── READ BTN ── */
 .read-btn {
-  background-color: var(--teal);
+  background-color: var(--accent);
   color: var(--white);
   text-decoration: none;
   padding: 0.45rem 0.9rem;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.1s;
   white-space: nowrap;
   border: none;
   cursor: pointer;
+  font-family: 'Inter', sans-serif;
 }
 
-.read-btn:hover { background-color: var(--teal-dark); }
+.read-btn:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
 
 /* ── EMPTY STATE ── */
 .empty-state {
